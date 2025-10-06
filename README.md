@@ -54,10 +54,33 @@ We provide a simply script to get the visualization result on the CIHP dataset u
 # Example of inference
 python exp/inference/inference.py  \
 --loadmodel /path_to_inference_model \
---img_path ./img/messi.jpg \
+--img_path ./img/ronaldo.jpg \
 --output_path ./img/ \
---output_name /output_file_name
+--output_name ronaldo_output
 ``` 
+
+💻 **Note for macOS users (Apple M1/M2/M3):**  
+```shell
+# Example of inference
+python exp/inference/inference_mac.py  \
+--loadmodel /path_to_inference_model \
+--img_path ./img/ronaldo.jpg \
+--output_path ./img/ \
+--output_name ronaldo_output
+``` 
+This script uses **PyTorch MPS (Metal Performance Shaders)** for GPU acceleration on macOS.
+
+
+### Blend (Overlay) Result
+After running inference, you can visualize the segmentation result by blending the original image and the mask together.
+```shell
+# Example of BLEND
+python exp/inference/inference_image_blend.py \
+--img_path ./img/ronaldo.jpg \
+--mask_path ./img/ronaldo_output.png \
+--output_path ./img/ \
+--output_name ronaldo_blend.png
+```
 
 ### Training
 #### Transfer learning
